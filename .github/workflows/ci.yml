@@ -1,0 +1,25 @@
+name: Geant4 CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+        container:
+      image: john9francis/geant4:11.4.0-noexamples-nodata
+    steps:
+      - uses: actions/checkout@v4
+
+      # Key step: Install OpenSSL development libraries (headers and link libraries)
+      - name: Install OpenSSL dev
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev libpng-dev libpng++-dev zlib1g-dev
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Build
+        run: cmake --build build
+
+      # If you have tests (such as CTest), you can add this step
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
