@@ -5,7 +5,7 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
-        container:
+    container:
       image: john9francis/geant4:11.4.0-noexamples-nodata
     steps:
       - uses: actions/checkout@v4
