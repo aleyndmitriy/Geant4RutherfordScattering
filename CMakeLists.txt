@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4.0)
+cmake_minimum_required(VERSION 3.31.0)
 set(appl RutherfordScattering)
 project(${appl} VERSION 1.0.0 LANGUAGES CXX)
 
